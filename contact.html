@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sahara Fabrication Pune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-hero {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('images/hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .full-map {
+            width: 100%;
+            height: 450px;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 3rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <nav>
+                <a href="index.html" class="logo">Sahara<span>Fabrication</span></a>
+                <div class="menu-btn"><i class="fas fa-bars"></i></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" class="text-accent">Contact</a></li>
+                </ul>
+                <a href="tel:+918459752992" class="btn btn-primary">Call Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="container" data-aos="fade-up">
+            <h1>Contact Sahara Fabrication</h1>
+            <p>Ready to start your project? Get in touch today!</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="contact-container" data-aos="fade-up">
+                <div class="contact-info">
+                    <h2>Reach Out To Us</h2>
+                    <p style="margin-bottom: 2rem;">Whether it's a small welding job or a large industrial steel structure, we're here to help.</p>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            <span>+91 8459752992</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" style="margin-top: 1.5rem;">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong><br>
+                            <a href="https://wa.me/918459752992" style="color: inherit; text-decoration: none;">+91 8459752992</a>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" style="margin-top: 1.5rem;">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            <span>info@saharafabrication.com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" style="margin-top: 1.5rem;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong><br>
+                            <span>Wagholi, Pune, Maharashtra 412207</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <a href="#" style="font-size: 1.5rem; color: var(--primary-color);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="font-size: 1.5rem; color: var(--primary-color);"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send A Message</h3>
+                    <form action="#" id="contact-page-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <input type="text" placeholder="First Name" required>
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                        <textarea placeholder="Message..."></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Full Google Map Integration -->
+            <div class="full-map" data-aos="fade-up" style="height: 450px; border-radius: 8px; overflow: hidden; margin-top: 3rem;">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Sahara%20Fabrication%20Mundhwa%20Pune&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="index.html" class="logo">Sahara<span>Fabrication</span></a>
+            <p style="margin-top: 1rem; color: #666;">© 2026 Sahara Fabrication. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>
