@@ -1,9 +1,23 @@
+// ============================================================
+// EMAILJS CONFIGURATION — Fill these in after signing up at
+// https://www.emailjs.com (it's free, no backend needed)
+// ============================================================
+const EMAILJS_PUBLIC_KEY  = '7Tln06aUcpTM4zjuW';
+const EMAILJS_SERVICE_ID  = 'service_ztjjhcw';
+const EMAILJS_TEMPLATE_ID = 'template_y3s8vxe';
+// ============================================================
+
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     const menuBtn = document.querySelector('.menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    const leadForm = document.getElementById('lead-form');
     const contactPageForm = document.getElementById('contact-page-form');
+    const leadForm = document.getElementById('lead-form');
+
+    // Init EmailJS
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
 
     // Sticky Header
     window.addEventListener('scroll', () => {
@@ -45,40 +59,58 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Unified Form Submission Handler
-    const handleFormSubmit = (form, successMsg) => {
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const btn = form.querySelector('button[type="submit"]');
-                const originalText = btn.innerText;
+    // ── Real EmailJS Form Submission ──────────────────────────────
+    const sendEmail = (form) => {
+        if (!form) return;
 
-                // Simple loading state
-                btn.innerText = 'Sending...';
-                btn.disabled = true;
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            try {
+                // Collect all named fields into a template params object
+                const formData = new FormData(form);
+                const templateParams = {};
+                formData.forEach((value, key) => { templateParams[key] = value; });
+
+                // Combine first + last name into 'name' to match EmailJS template variable
+                const first = templateParams.first_name || '';
+                const last  = templateParams.last_name  || '';
+                templateParams.name  = `${first} ${last}`.trim();
+                templateParams.email = templateParams.from_email || '';
+
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+
+                btn.innerText = '✓ Message Sent!';
+                btn.style.background = '#22c55e';
 
                 setTimeout(() => {
-                    // Show success state
-                    btn.innerText = 'Sent Successfully!';
-                    btn.classList.add('btn-success');
-                    
-                    // Trigger alert (optional)
-                    alert(successMsg);
+                    form.reset();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                }, 3000);
 
-                    // Reset
-                    setTimeout(() => {
-                        form.reset();
-                        btn.innerText = originalText;
-                        btn.disabled = false;
-                        btn.classList.remove('btn-success');
-                    }, 2000);
-                }, 1000);
-            });
-        }
+            } catch (error) {
+                console.error('EmailJS error:', error);
+                btn.innerText = '✗ Failed — Try Again';
+                btn.style.background = '#ef4444';
+                btn.disabled = false;
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = '';
+                }, 3000);
+            }
+        });
     };
 
-    handleFormSubmit(leadForm, 'Thank you! We will get back to you with a quote soon.');
-    handleFormSubmit(contactPageForm, 'Your message has been sent. Sahara Fabrication team will contact you shortly.');
+    sendEmail(contactPageForm);
+    sendEmail(leadForm);
+    // ─────────────────────────────────────────────────────────────
 
     // Smooth Scrolling for nav links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -94,3 +126,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+

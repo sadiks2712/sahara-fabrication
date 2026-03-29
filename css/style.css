@@ -171,6 +171,9 @@ header {
     padding: 1.2rem 0;
     transition: all 0.4s ease;
     border-bottom: 1px solid transparent;
+    background: rgba(13, 13, 13, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 header.scrolled {
@@ -486,7 +489,15 @@ nav {
 }
 
 /* ============== WHY US ============== */
+.why-us-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
 .why-us-content { padding-right: 2rem; }
+
 .why-us-content h2 {
     font-size: 2.5rem;
     margin-bottom: 1rem;
@@ -684,6 +695,11 @@ nav {
     border: 1px solid var(--border);
 }
 
+.contact-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
 form {
     display: flex;
     flex-direction: column;
@@ -712,6 +728,7 @@ form {
 }
 
 input, textarea, select {
+    width: 100%;
     padding: 0.9rem 1.1rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border);
@@ -740,6 +757,12 @@ textarea {
 }
 
 /* ============== SOCIAL ============== */
+.social-links {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
 .social-links a {
     width: 42px;
     height: 42px;
@@ -753,7 +776,6 @@ textarea {
     font-size: 1.1rem;
     text-decoration: none;
     transition: all var(--speed) ease;
-    margin-right: 0.5rem;
 }
 
 .social-links a:hover {
@@ -878,8 +900,24 @@ footer {
 .page-hero h1 { font-size: 3rem; margin-bottom: 0.5rem; }
 .page-hero h1 span { color: var(--gold); }
 .page-hero p { color: var(--text-gray); font-size: 1.05rem; }
-/* alias for contact-hero style */
+
+/* Contact hero alias */
+.contact-hero {
+    height: 45vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.8)),
+        url('../images/hero.png') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
 .contact-hero h1 { font-size: 3rem; }
+.contact-hero p  { color: var(--text-gray); font-size: 1.05rem; }
 
 /* ============== ANIMATIONS ============== */
 @keyframes fadeInDown {
@@ -921,6 +959,13 @@ footer {
 @media (max-width: 1024px) {
     .container { padding: 0 1.25rem; }
 
+    /* Why Us - stack on tablet */
+    .why-us-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .why-us-content { padding-right: 0; }
+
     /* Contact - stack on tablet */
     .contact-container {
         grid-template-columns: 1fr;
@@ -938,9 +983,6 @@ footer {
 
     /* Portfolio - 2 cols on tablet */
     .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
-
-    /* Why-us stack */
-    .contact-container .why-us-content { padding-right: 0; }
 }
 
 /* ============== PHONE (≤768px) ============== */
@@ -955,10 +997,16 @@ footer {
     .section-title h2 { font-size: 2rem; }
     .section-title p { font-size: 0.95rem; }
 
-    /* --- HEADER & NAV --- */
-    .menu-btn { display: block; }
+    .menu-btn {
+        display: block;
+        z-index: 1001;
+        position: relative;
+        color: var(--text-white);
+        font-size: 1.6rem;
+        padding: 0.4rem;
+    }
 
-    header { padding: 1rem 0; }
+    header { padding: 1rem 0; background: rgba(13,13,13,0.95); }
     header.scrolled { padding: 0.75rem 0; }
 
     /* "Call Now" button hidden on small screens */
@@ -1000,7 +1048,7 @@ footer {
     .hero {
         padding-top: 70px;
         min-height: 100svh;
-        background-attachment: scroll; /* fix iOS parallax bug */
+        background-attachment: scroll;
     }
 
     .hero-content { padding: 1rem; }
@@ -1051,15 +1099,14 @@ footer {
     .service-card { padding: 1.8rem 1.5rem; }
 
     /* --- WHY US --- */
-    .contact-container {
+    .why-us-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
 
     .why-us-content { padding-right: 0; }
     .why-us-content h2 { font-size: 2rem; }
-
-    .why-us-img { order: -1; } /* image first on mobile */
+    .why-us-img { order: -1; }
     .why-us-img img { border-radius: 14px; }
 
     .feature-list li { padding: 0.85rem 0; }
@@ -1072,16 +1119,21 @@ footer {
 
     .portfolio-item { height: 260px; }
 
-    /* --- CONTACT INFO --- */
+    /* --- CONTACT --- */
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
     .info-item { padding: 0.9rem 1rem; }
 
-    /* --- CONTACT FORM --- */
     .contact-form { padding: 1.5rem 1.2rem; border-radius: 14px; }
     .form-row { grid-template-columns: 1fr; gap: 1rem; }
 
     /* --- PAGE HERO (inner pages) --- */
-    .page-hero { height: 38vh; padding-top: 65px; }
+    .page-hero  { height: 38vh; padding-top: 65px; }
     .page-hero h1 { font-size: 2rem; }
+    .contact-hero { height: 38vh; padding-top: 65px; }
     .contact-hero h1 { font-size: 2rem; }
 
     /* --- FOOTER --- */
@@ -1129,7 +1181,7 @@ footer {
     .service-icon-wrap { width: 54px; height: 54px; }
     .service-icon { font-size: 1.5rem; }
 
-    .page-hero h1 { font-size: 1.7rem; }
+    .page-hero h1  { font-size: 1.7rem; }
     .contact-hero h1 { font-size: 1.7rem; }
 
     .hero-stats { gap: 1.2rem; }
@@ -1141,6 +1193,5 @@ footer {
 
     .logo { font-size: 1.3rem; }
 
-    /* full-width map on mobile */
     #contact-map, .full-map { height: 250px !important; }
 }

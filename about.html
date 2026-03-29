@@ -27,6 +27,11 @@
             gap: 2rem;
             margin-top: 3rem;
         }
+        @media (max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
         .item-box {
             background: var(--secondary-color);
             padding: 2.5rem;
@@ -50,7 +55,7 @@
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
-                <a href="tel:+918459752992" class="btn btn-primary">Call Now</a>
+                <a href="tel:+919657868595" class="btn btn-primary">Call Now</a>
             </nav>
         </div>
     </header>
@@ -64,11 +69,18 @@
 
     <section class="section">
         <div class="container">
-            <div class="contact-container" data-aos="fade-up">
+            <div class="why-us-grid" data-aos="fade-up">
                 <div>
                     <h2 class="text-accent">Our Journey</h2>
-                    <p style="margin: 1rem 0;">Founded in 2012, Sahara Fabrication started with a simple vision: to provide the highest quality metal works for local residents and businesses in Pune. Over the decade, we have grown from a small workshop to a trusted name in industrial fabrication.</p>
+                    <p style="margin: 1rem 0;">Founded in 2012 by <strong>Sohel Shaikh</strong>, Sahara Fabrication started with a simple vision: to provide the highest quality metal works for local residents and businesses in Pune. Over the decade, we have grown from a small workshop to a trusted name in industrial fabrication.</p>
                     <p>We believe that strong steel is the backbone of every project, and we treat every weld with the precision it deserves.</p>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.2rem; background: var(--bg-card, #181818); border-radius: 12px; border-left: 3px solid var(--gold, #ffc107);">
+                        <i class="fas fa-user-tie" style="font-size: 1.5rem; color: var(--gold, #ffc107);"></i>
+                        <div>
+                            <strong style="display: block; font-family: 'Poppins', sans-serif;">Sohel Shaikh</strong>
+                            <span style="font-size: 0.85rem; color: #aaa;">Founder & Owner, Sahara Fabrication</span>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <img src="images/steel.png" alt="Sahara Workshop" style="width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
