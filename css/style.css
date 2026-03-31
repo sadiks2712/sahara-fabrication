@@ -28,7 +28,10 @@
     box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html { 
+    scroll-behavior: smooth; 
+    overflow-x: hidden;
+}
 
 body {
     font-family: 'Roboto', sans-serif;
@@ -685,6 +688,7 @@ nav {
     font-size: 0.95rem;
     font-weight: 500;
     text-decoration: none;
+    word-break: break-word;
 }
 
 /* ============== CONTACT FORM ============== */
